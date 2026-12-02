@@ -46,7 +46,7 @@
                 {% if book.cover_image %}
                 <img src="{{ url_for('static', filename='uploads/books/' + book.cover_image) }}" alt="{{ book.title }}">
                 {% else %}
-                <span class="detail-cover-placeholder text-secondary small">Ảnh bìa trống</span>
+                <span class="detail-cover-placeholder text-secondary small flex-column gap-2"><i class="bi bi-book fs-1"></i>Ảnh bìa trống</span>
                 {% endif %}
             </div>
         </div>
@@ -80,10 +80,10 @@
                     </div>
                     <span class="small text-secondary">tối đa <strong>{{ max_selectable }}</strong>{% if in_cart > 0 %} <span class="text-warning">(đã có {{ in_cart }} trong giỏ)</span>{% endif %}</span>
                 </div>
-                <button type="submit" class="btn btn-brand px-4 py-2">Thêm vào giỏ hàng</button>
+                <button type="submit" class="btn btn-brand px-4 py-2"><i class="bi bi-bag-plus me-2"></i>Thêm vào giỏ hàng</button>
             </form>
             {% elif book.stock > 0 and max_selectable == 0 %}
-            <div class="alert alert-warning d-flex justify-content-between mb-0"><span>⚠️ Bạn đã thêm toàn bộ số lượng tồn kho.</span><a class="fw-bold" href="{{ url_for('shop.view_cart') }}">Xem giỏ hàng</a></div>
+            <div class="alert alert-warning d-flex justify-content-between align-items-center mb-0"><span><i class="bi bi-exclamation-triangle me-2"></i>Bạn đã thêm toàn bộ số lượng tồn kho.</span><a class="fw-bold" href="{{ url_for('shop.view_cart') }}">Xem giỏ hàng</a></div>
             {% else %}
             <div class="alert alert-light border text-secondary text-center mb-0">Sản phẩm hiện đang hết hàng.</div>
             {% endif %}

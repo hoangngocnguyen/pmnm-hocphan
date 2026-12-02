@@ -37,7 +37,7 @@
                                          alt="">
                                     {% else %}
                                     <div class="w-100 h-100 bg-light rounded d-flex align-items-center justify-content-center">
-                                        📖
+                                        <i class="bi bi-book text-secondary"></i>
                                     </div>
                                     {% endif %}
                                 </div>
@@ -102,7 +102,7 @@
                                 <button type="submit" 
                                         onclick="return confirm('Bạn có chắc chắn muốn bỏ cuốn này khỏi giỏ hàng?')"
                                         class="btn btn-outline-danger btn-sm">
-                                    Xoá
+                                    <i class="bi bi-trash3 me-1"></i>Xoá
                                 </button>
                             </form>
                         </td>
@@ -130,7 +130,7 @@
             <div class="d-flex flex-wrap gap-2">
                 <!-- Tiếp tục mua sách -->
                 <a href="{{ url_for('shop.index') }}" class="btn btn-outline-secondary btn-sm">
-                    ← Tiếp tục mua sách
+                    <i class="bi bi-arrow-left me-1"></i>Tiếp tục mua sách
                 </a>
 
                 <!-- Xoá giỏ hàng -->
@@ -139,14 +139,14 @@
                     <button type="submit" 
                             onclick="return confirm('Bạn có chắc chắn muốn xoá toàn bộ giỏ hàng không?')"
                             class="btn btn-outline-danger btn-sm">
-                        Xoá giỏ hàng
+                        <i class="bi bi-trash3 me-1"></i>Xoá giỏ hàng
                     </button>
                 </form>
             </div>
 
             <!-- Đặt hàng -->
             <a href="{{ url_for('shop.checkout') }}" class="btn btn-brand">
-                Đặt hàng →
+                Tiến hành đặt hàng <i class="bi bi-arrow-right ms-1"></i>
             </a>
         </div>
     </div>
@@ -155,14 +155,14 @@
     <!-- Empty Cart State -->
     <div class="app-card text-center py-5 px-3">
         <div class="empty-icon rounded-4 bg-primary-subtle text-primary fs-2 mx-auto mb-3" style="width:80px;height:80px">
-            🛒
+            <i class="bi bi-bag"></i>
         </div>
         <h2 class="h4 fw-bold">Giỏ hàng của bạn đang trống</h2>
         <p class="text-secondary mb-4">
             Hãy khám phá kho sách phong phú và chọn cuốn sách yêu thích.
         </p>
         <a href="{{ url_for('shop.index') }}" class="btn btn-brand">
-            ← Khám phá sách ngay
+            <i class="bi bi-arrow-left me-1"></i>Khám phá sách ngay
         </a>
     </div>
     {% endif %}
