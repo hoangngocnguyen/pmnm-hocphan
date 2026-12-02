@@ -1,35 +1,35 @@
 {% macro render_field(field, placeholder="", extra_classes="", type="text") %}
-<div class="mb-2.5">
+<div class="mb-3">
     {% if field.label and field.type != 'BooleanField' %}
-    <label for="{{ field.id }}" class="form-label fw-medium text-secondary mb-1" style="font-size: 0.78rem;">
+    <label for="{{ field.id }}" class="form-label fw-semibold text-dark mb-1" style="font-size: 0.8125rem;">
         {{ field.label.text }}
     </label>
     {% endif %}
 
-    {% set base_style = "font-size: 0.8125rem;" %}
+    {% set base_style = "font-size: 0.85rem;" %}
 
     {% if field.type == 'TextAreaField' %}
-        {{ field(class="form-control form-control-sm rounded-2 " + extra_classes + (" is-invalid" if field.errors else ""), placeholder=placeholder, rows=3, style=base_style) }}
+        {{ field(class="form-control rounded-2 " + extra_classes + (" is-invalid" if field.errors else ""), placeholder=placeholder, rows=3, style=base_style) }}
     {% elif field.type == 'SelectField' %}
-        {{ field(class="form-select form-select-sm rounded-2 " + extra_classes + (" is-invalid" if field.errors else ""), style=base_style) }}
+        {{ field(class="form-select rounded-2 " + extra_classes + (" is-invalid" if field.errors else ""), style=base_style) }}
     {% elif field.type == 'FileField' %}
-        {{ field(class="form-control form-control-sm rounded-2 " + extra_classes, style=base_style) }}
+        {{ field(class="form-control rounded-2 " + extra_classes, style=base_style) }}
     {% elif field.type == 'RadioField' %}
-        <div class="d-grid gap-1.5">
+        <div class="d-grid gap-2">
             {% for subfield in field %}
-            <label class="border rounded-2 px-2.5 py-2 d-flex align-items-center gap-2 mb-0 {% if subfield.checked %}border-primary bg-primary-subtle{% endif %}" style="font-size: 0.8125rem; cursor: pointer;">
-                {{ subfield(class="form-check-input mt-0") }}
+            <label class="radio-option-card border rounded-3 px-3 py-2 d-flex align-items-center gap-2 mb-0" style="font-size: 0.85rem; cursor: pointer;">
+                {{ subfield(class="form-check-input mt-0 flex-shrink-0") }}
                 <span>{{ subfield.label.text }}</span>
             </label>
             {% endfor %}
         </div>
     {% else %}
-        {{ field(class="form-control form-control-sm rounded-2 " + extra_classes + (" is-invalid" if field.errors else ""), placeholder=placeholder, style=base_style) }}
+        {{ field(class="form-control rounded-2 " + extra_classes + (" is-invalid" if field.errors else ""), placeholder=placeholder, style=base_style) }}
     {% endif %}
 
     {% if field.errors %}
         {% for error in field.errors %}
-        <div class="invalid-feedback d-block mt-1" style="font-size: 0.74rem;">{{ error }}</div>
+        <div class="invalid-feedback d-block mt-1" style="font-size: 0.75rem;">{{ error }}</div>
         {% endfor %}
     {% endif %}
 </div>
